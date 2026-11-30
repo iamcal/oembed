@@ -1,0 +1,14 @@
+---
+- provider_name: lepoly
+  provider_url: https://lepoly.com
+  endpoints:
+  - schemes:
+    - https://lepoly.com/*/assets/*
+    - https://lepoly.com/s/*
+    url: https://lepoly.com/oembed
+    discovery: true
+    example_urls:
+    - https://lepoly.com/oembed?url=https%3A%2F%2Flepoly.com%2Fdemo%2Fassets%2F01a1da95-7968-759c-b5c0-b32a4c8e1946&format=json
+    formats:
+    - json
+...
