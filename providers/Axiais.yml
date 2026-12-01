@@ -4,10 +4,6 @@
   - schemes:
     - https://axiais.com/*
     - https://*.axiais.com/*
-    - https://axiais.me/*
-    - https://*.axiais.me/*
-    - https://axiais.online/*
-    - https://*.axiais.online/*
     url: https://api.axiais.com/oembed
     example_urls:
     - https://api.axiais.com/oembed?url=https://axiais.com/
