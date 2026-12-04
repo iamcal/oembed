@@ -1,0 +1,13 @@
+- provider_name: Funyao.su
+  provider_url: https://funyao.su/
+  endpoints:
+  - schemes:
+    - https://funyao.su/*
+    - https://*.funyao.su/*
+    url: https://api.funyao.su/oembed
+    example_urls:
+    - https://api.funyao.su/oembed?url=https://funyao.su/
+    - https://api.funyao.su/oembed?url=https://funyao.su/&format=json
+    - https://api.funyao.su/oembed?url=https://funyao.su/&format=xml
+    - https://api.funyao.su/oembed?url=https://funyao.su/assets/image/ogp.png
+    discovery: true

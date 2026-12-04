@@ -1,0 +1,12 @@
+- provider_name: Axiais
+  provider_url: https://axiais.com/
+  endpoints:
+  - schemes:
+    - https://axiais.com/*
+    - https://*.axiais.com/*
+    url: https://api.axiais.com/oembed
+    example_urls:
+    - https://api.axiais.com/oembed?url=https://axiais.com/
+    - https://api.axiais.com/oembed?url=https://axiais.com/&format=json
+    - https://api.axiais.com/oembed?url=https://axiais.com/&format=xml
+    discovery: true
