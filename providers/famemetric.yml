@@ -1,0 +1,34 @@
+---
+- provider_name: FameMetric
+  provider_url: https://famemetric.com/
+  endpoints:
+  - schemes:
+    - https://famemetric.com/en/gap
+    - https://famemetric.com/es/gap
+    - https://famemetric.com/fr/gap
+    - https://famemetric.com/ar/gap
+    - https://famemetric.com/en/research/follower-concentration
+    - https://famemetric.com/es/research/follower-concentration
+    - https://famemetric.com/fr/research/follower-concentration
+    - https://famemetric.com/en/research/brazil-audience-overlap
+    - https://famemetric.com/pt/research/brazil-audience-overlap
+    - https://famemetric.com/en/research/india-audience-overlap
+    - https://famemetric.com/hi/research/india-audience-overlap
+    - https://famemetric.com/en/research/mexico-facebook-news
+    - https://famemetric.com/es/research/mexico-facebook-news
+    - https://famemetric.com/fr/research/mexico-facebook-news
+    - https://famemetric.com/en/charts/ig/football-players
+    - https://famemetric.com/es/charts/ig/football-players
+    - https://famemetric.com/ar/charts/ig/football-players
+    - https://famemetric.com/hi/charts/ig/football-players
+    - https://famemetric.com/en/charts/fb/france
+    - https://famemetric.com/fr/charts/fb/france
+    url: https://famemetric.com/oembed
+    example_urls:
+    - https://famemetric.com/oembed?url=https%3A%2F%2Ffamemetric.com%2Fen%2Fgap&format=json
+    - https://famemetric.com/oembed?url=https%3A%2F%2Ffamemetric.com%2Fen%2Fresearch%2Ffollower-concentration&format=json
+    - https://famemetric.com/oembed?url=https%3A%2F%2Ffamemetric.com%2Fpt%2Fresearch%2Fbrazil-audience-overlap&format=json
+    discovery: true
+    formats:
+    - json
+...
