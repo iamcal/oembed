@@ -1,0 +1,22 @@
+---
+- provider_name: NinjaScore
+  provider_url: https://ninjascore.com/
+  endpoints:
+  - schemes:
+    - https://ninjascore.com/match/*
+    - https://ninjascore.com/*/match/*
+    - https://ninjascore.com/league/*
+    - https://ninjascore.com/*/league/*
+    - https://ninjascore.com/team/*
+    - https://ninjascore.com/*/team/*
+    - https://ninjascore.com/embed/*
+    url: https://ninjascore.com/oembed
+    discovery: true
+    example_urls:
+    - https://ninjascore.com/oembed?url=https%3A%2F%2Fninjascore.com%2Fleague%2Fserie-a-9&format=json
+    - https://ninjascore.com/oembed?url=https%3A%2F%2Fninjascore.com%2Fmatch%2Fbologna-as-roma-6992&format=json
+    - https://ninjascore.com/oembed?url=https%3A%2F%2Fninjascore.com%2Fit%2Fteam%2Fac-milan-5627&format=xml
+    formats:
+    - json
+    - xml
+...
