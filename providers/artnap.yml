@@ -1,0 +1,11 @@
+---
+- provider_name: Artnap
+  provider_url: https://artnap.com
+  endpoints:
+  - schemes:
+    - https://artnap.com/artwork/*
+    url: https://artnap.com/oembed
+    example_urls:
+    - https://artnap.com/oembed?url=https%3A%2F%2Fartnap.com%2Fartwork%2Fnga-46681&format=json
+    discovery: true
+...
