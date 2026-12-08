@@ -1,0 +1,15 @@
+---
+- provider_name: Vertov
+  provider_url: https://vertov.app
+  endpoints:
+  - schemes:
+    - https://vertov.app/*
+    url: https://vertov.app/api/oembed
+    example_urls:
+    - https://vertov.app/api/oembed?url=https%3A%2F%2Fvertov.app%2F24ceaacc
+    discovery: true
+  - schemes:
+    - https://eu.vertov.app/*
+    url: https://eu.vertov.app/api/oembed
+    discovery: true
+...
