@@ -1,0 +1,13 @@
+---
+- provider_name: StrawPoll
+  provider_url: https://strawpoll.com/
+  endpoints:
+  - schemes:
+    - https://strawpoll.com/r/*
+    - https://strawpoll.com/polls/*
+    - https://strawpoll.com/embed/*
+    url: https://strawpoll.com/api/oembed
+    example_urls:
+    - https://strawpoll.com/api/oembed?url=https%3A%2F%2Fstrawpoll.com%2Fr%2FELbMhcSE
+    discovery: true
+...
