@@ -1,0 +1,13 @@
+---
+- provider_name: mado
+  provider_url: https://mado.show
+  endpoints:
+  - schemes:
+    - https://mado.show/d/*
+    url: https://mado.show/api/oembed
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://mado.show/api/oembed?url=https%3A%2F%2Fmado.show%2Fd%2F2pbk6fzxpp3m
+...
