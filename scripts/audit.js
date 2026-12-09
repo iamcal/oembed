@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const { Resolver } = require('dns').promises
 const { spawnSync } = require('child_process')
 const yaml = require('js-yaml')
 
@@ -21,7 +22,12 @@ const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
 // still exists. The only thing that proves a provider is gone is the request
 // failing at the network layer: the hostname no longer resolves, or nothing is
 // listening. These are the DNS/connection errors we treat as a confident death.
-const DEAD_CODES = new Set(['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED'])
+const CONNECTION_REFUSED = 'ECONNREFUSED'
+const DNS_LOOKUP_FAILURES = new Set(['ENOTFOUND', 'EAI_AGAIN'])
+const NO_ADDRESS_ANSWERS = new Set(['ENOTFOUND', 'ENODATA'])
+const DNS_RECHECK_TIMEOUT_MS = 5_000
+const DNS_RECHECK_TRIES = 2
+const dnsResolver = new Resolver({ timeout: DNS_RECHECK_TIMEOUT_MS, tries: DNS_RECHECK_TRIES })
 
 // A valid oEmbed response is a 200 whose body is an oEmbed document. The
 // reliable signal is the `type` field (photo/video/link/rich) with its matching
@@ -112,10 +118,22 @@ async function checkEndpoint (endpoint) {
   if (ep.responded) {
     return { url: endpoint.url, verdict: 'inconclusive', via: 'unverified', statusCode: ep.statusCode }
   }
-  if (DEAD_CODES.has(ep.code)) {
+  if (await isEndpointGone(endpoint.url, ep.code)) {
     return { url: endpoint.url, verdict: 'fail', via: 'dead', code: ep.code }
   }
   return { url: endpoint.url, verdict: 'inconclusive', via: 'unreachable', code: ep.code }
+}
+
+async function isEndpointGone (endpointUrl, networkErrorCode) {
+  if (networkErrorCode === CONNECTION_REFUSED) return true
+  if (!DNS_LOOKUP_FAILURES.has(networkErrorCode)) return false
+  return hostnameHasNoAddress(endpointUrl)
+}
+
+async function hostnameHasNoAddress (endpointUrl) {
+  const { hostname } = new URL(endpointUrl.replace('{format}', 'json'))
+  const answers = await Promise.allSettled([dnsResolver.resolve4(hostname), dnsResolver.resolve6(hostname)])
+  return answers.every(answer => answer.status === 'rejected' && NO_ADDRESS_ANSWERS.has(answer.reason.code))
 }
 
 async function auditProvider (file, baseDir = PROVIDERS_DIR) {

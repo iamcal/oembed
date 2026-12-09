@@ -164,12 +164,62 @@ for (const [label, status, body, ct] of [
   })
 }
 
-for (const code of ['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED']) {
-  test(`endpoint with ${code} is fail (gone)`, async () => {
-    stubFetchThrow(code)
-    const res = await checkEndpoint({ url: 'https://gone.example/oembed' })
-    assert.strictEqual(res.verdict, 'fail')
-    assert.strictEqual(res.code, code)
+const { Resolver } = require('dns').promises
+const realResolve4 = Resolver.prototype.resolve4
+const realResolve6 = Resolver.prototype.resolve6
+let dnsQueries = []
+
+function dnsAnswer (answer) {
+  return async function (hostname) {
+    dnsQueries.push(hostname)
+    if (Array.isArray(answer)) return answer
+    const err = new Error(`stub dns ${answer}`)
+    err.code = answer
+    throw err
+  }
+}
+
+function stubDns (ipv4Answer, ipv6Answer) {
+  Resolver.prototype.resolve4 = dnsAnswer(ipv4Answer)
+  Resolver.prototype.resolve6 = dnsAnswer(ipv6Answer)
+}
+
+test.beforeEach(() => {
+  dnsQueries = []
+  stubDns('ESTUBNOTSET', 'ESTUBNOTSET')
+})
+
+test.afterEach(() => {
+  Resolver.prototype.resolve4 = realResolve4
+  Resolver.prototype.resolve6 = realResolve6
+})
+
+test('endpoint with ECONNREFUSED is fail (gone) without a DNS recheck', async () => {
+  stubFetchThrow('ECONNREFUSED')
+  const res = await checkEndpoint({ url: 'https://refused.example/oembed' })
+  assert.strictEqual(res.verdict, 'fail')
+  assert.strictEqual(res.code, 'ECONNREFUSED')
+  assert.deepStrictEqual(dnsQueries, [])
+})
+
+for (const [label, fetchCode, ipv4Answer, ipv6Answer, verdict] of [
+  ['the name does not exist (NXDOMAIN)', 'ENOTFOUND', 'ENOTFOUND', 'ENOTFOUND', 'fail'],
+  ['the name exists without any address record', 'ENOTFOUND', 'ENODATA', 'ENODATA', 'fail'],
+  ['a failed lookup (EAI_AGAIN) rechecks as NXDOMAIN', 'EAI_AGAIN', 'ENOTFOUND', 'ENOTFOUND', 'fail'],
+  ['SERVFAIL reported as ENOTFOUND (macOS getaddrinfo)', 'ENOTFOUND', 'ESERVFAIL', 'ESERVFAIL', 'inconclusive'],
+  ['SERVFAIL reported as EAI_AGAIN (glibc)', 'EAI_AGAIN', 'ESERVFAIL', 'ESERVFAIL', 'inconclusive'],
+  ['the resolver times out', 'EAI_AGAIN', 'ETIMEOUT', 'ETIMEOUT', 'inconclusive'],
+  ['the name resolves again on recheck', 'EAI_AGAIN', ['192.0.2.1'], 'ENODATA', 'inconclusive'],
+  ['the name has only an IPv6 address', 'ENOTFOUND', 'ENODATA', ['2001:db8::1'], 'inconclusive'],
+  ['IPv4 says NXDOMAIN but IPv6 fails to resolve', 'ENOTFOUND', 'ENOTFOUND', 'ESERVFAIL', 'inconclusive']
+]) {
+  test(`DNS error ${fetchCode} when ${label} is ${verdict}`, async () => {
+    stubFetchThrow(fetchCode)
+    stubDns(ipv4Answer, ipv6Answer)
+    const res = await checkEndpoint({ url: 'https://dns.example/oembed.{format}' })
+    assert.strictEqual(res.verdict, verdict)
+    assert.strictEqual(res.code, fetchCode)
+    assert.deepStrictEqual(dnsQueries.sort(), ['dns.example', 'dns.example'])
   })
 }
 
@@ -178,6 +228,7 @@ for (const code of ['CERT_HAS_EXPIRED', 'ERR_TLS_CERT_ALTNAME_INVALID', 'UND_ERR
     stubFetchThrow(code)
     const res = await checkEndpoint({ url: 'https://weird.example/oembed' })
     assert.strictEqual(res.verdict, 'inconclusive')
+    assert.deepStrictEqual(dnsQueries, [])
   })
 }
 
