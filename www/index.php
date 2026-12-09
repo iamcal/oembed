@@ -494,6 +494,7 @@ Link: &lt;http://flickr.com/services/oembed?url=http%3A%2F%2Fflickr.com%2Fphotos
 	<li>Elixir: elixir-oembed (<a href="https://github.com/r8/elixir-oembed">https://github.com/r8/elixir-oembed</a>)</li>
 	<li>AWS: Serverless oEmbed provider (<a href="https://github.com/aws-samples/sample-serverless-oembed">https://github.com/aws-samples/sample-serverless-oembed</a>)</li>
 	<li>Node.js: oembed-spec (<a href="https://github.com/microlinkhq/oembed-spec">https://github.com/microlinkhq/oembed-spec</a>)</li>
+	<li>Go: embisto (<a href="https://github.com/pantafive/embisto">https://github.com/pantafive/embisto</a>)</li>
 </ul>
 
 
