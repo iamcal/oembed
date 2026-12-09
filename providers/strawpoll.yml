@@ -1,0 +1,15 @@
+---
+- provider_name: StrawPoll
+  provider_url: https://strawpoll.com/
+  endpoints:
+  - schemes:
+    - https://strawpoll.com/*
+    url: https://strawpoll.com/api/oembed
+    example_urls:
+    - https://strawpoll.com/api/oembed?url=https%3A%2F%2Fstrawpoll.com%2Fr%2FELbMhcSE
+    - https://strawpoll.com/api/oembed?url=https%3A%2F%2Fstrawpoll.com%2FeNg6RNDvjgA
+    - https://strawpoll.com/api/oembed?url=https%3A%2F%2Fstrawpoll.com%2Fpolls%2FeNg6RNDvjgA
+    - https://strawpoll.com/api/oembed?url=https%3A%2F%2Fstrawpoll.com%2Fembed%2FeNg6RNDvjgA
+    discovery: true
+    notes: Polls are at /r/{id} or at a link of their own, like /{name}. /{id}, /polls/{id} and /embed/{id} are poll links from the previous version of the site. Every other page answers 404.
+...
