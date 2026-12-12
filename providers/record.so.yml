@@ -1,0 +1,14 @@
+---
+- provider_name: Record.so
+  provider_url: https://record.so/
+  endpoints:
+  - schemes:
+    - https://record.so/r/*
+    - https://record.so/embed/*
+    - https://record.so/p/*
+    url: https://api.record.so/oembed
+    discovery: true
+    example_urls:
+    - https://api.record.so/oembed?url=https%3A%2F%2Frecord.so%2Fr%2FDeqpqnFyiB
+    - https://api.record.so/oembed?url=https%3A%2F%2Frecord.so%2Fr%2FDeqpqnFyiB&format=json
+...
