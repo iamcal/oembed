@@ -1,0 +1,16 @@
+---
+- provider_name: OffsetMap
+  provider_url: https://offsetmap.com/
+  endpoints:
+  - schemes:
+    - https://offsetmap.com/embed/chart*
+    - https://offsetmap.com/embed/map*
+    url: https://offsetmap.com/oembed
+    formats:
+    - json
+    example_urls:
+    - https://offsetmap.com/oembed?url=https%3A%2F%2Foffsetmap.com%2Fembed%2Fchart&format=json
+    - https://offsetmap.com/oembed?url=https%3A%2F%2Foffsetmap.com%2Fembed%2Fmap&format=json
+    discovery: true
+    notes: Provider only supports the 'rich' type
+...
