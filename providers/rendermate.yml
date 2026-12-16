@@ -1,0 +1,14 @@
+---
+- provider_name: Rendermate
+  provider_url: https://rendermate.com/
+  endpoints:
+  - schemes:
+    - https://rendermate.com/link/*
+    url: https://rendermate.com/oembed
+    docs_url: https://rendermate.com/docs/custom-domains#social-previews-and-oembed
+    example_urls:
+    - https://rendermate.com/oembed?url=https%3A%2F%2Frendermate.com%2Flink%2Flnk_01M8Y344TEEMTS3C96QSMJ701A&format=json
+    discovery: true
+    formats:
+    - json
+...
