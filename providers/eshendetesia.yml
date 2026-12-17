@@ -1,0 +1,41 @@
+---
+- provider_name: eShëndetësia
+  provider_url: https://eshendetesia.com/
+  endpoints:
+  - schemes:
+    - https://eshendetesia.com/businesses/*
+    - https://eshendetesia.com/posts/*
+    - https://eshendetesia.com/doctor/*
+    - https://eshendetesia.com/events/*
+    - https://eshendetesia.com/jobs/*
+    - https://eshendetesia.com/commerce/product/*
+    - https://eshendetesia.com/commerce/classified/*
+    - https://eshendetesia.com/services/modules/*
+    - https://eshendetesia.com/s/*
+    url: https://eshendetesia.com/api/v1/seo/oembed
+    discovery: true
+    formats:
+    - json
+    - xml
+    example_urls:
+    - https://eshendetesia.com/api/v1/seo/oembed?url=https%3A%2F%2Feshendetesia.com%2Fbusinesses%2Fqmf-6&format=json
+    - https://eshendetesia.com/api/v1/seo/oembed?url=https%3A%2F%2Feshendetesia.com%2Fcommerce%2Fproduct%2F7&format=xml
+  - schemes:
+    - https://e-shendetesia.com/businesses/*
+    - https://e-shendetesia.com/posts/*
+    - https://e-shendetesia.com/doctor/*
+    - https://e-shendetesia.com/events/*
+    - https://e-shendetesia.com/jobs/*
+    - https://e-shendetesia.com/commerce/product/*
+    - https://e-shendetesia.com/commerce/classified/*
+    - https://e-shendetesia.com/services/modules/*
+    - https://e-shendetesia.com/s/*
+    url: https://e-shendetesia.com/api/v1/seo/oembed
+    discovery: true
+    formats:
+    - json
+    - xml
+    example_urls:
+    - https://e-shendetesia.com/api/v1/seo/oembed?url=https%3A%2F%2Fe-shendetesia.com%2Fbusinesses%2Fqmf-6&format=json
+    - https://e-shendetesia.com/api/v1/seo/oembed?url=https%3A%2F%2Fe-shendetesia.com%2Fcommerce%2Fproduct%2F7&format=xml
+...
