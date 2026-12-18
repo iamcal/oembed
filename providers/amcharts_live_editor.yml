@@ -3,6 +3,7 @@
   provider_url: https://www.amcharts.com/
   endpoints:
   - schemes:
+    - https://amcharts.page/*/*
     - https://chart.amcharts.com/*/*
     url: https://live.amcharts.com/api/oembed
     discovery: true
@@ -10,6 +11,6 @@
     - json
     - xml
     example_urls:
-    - https://live.amcharts.com/api/oembed?url=https%3A%2F%2Fchart.amcharts.com%2F<handle>%2F<slug>&format=json
-    - https://live.amcharts.com/api/oembed?url=https%3A%2F%2Fchart.amcharts.com%2F<handle>%2F<slug>&format=xml
+    - https://live.amcharts.com/api/oembed?url=https%3A%2F%2Famcharts.page%2Fam%2Fglobe&format=json
+    - https://live.amcharts.com/api/oembed?url=https%3A%2F%2Famcharts.page%2Fam%2Fglobe&format=xml
 ...
