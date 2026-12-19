@@ -1,0 +1,10 @@
+---
+- provider_name: Codebender
+  provider_url: https://codebender.cc
+  endpoints:
+  - schemes:
+    - https://codebender.cc/project*
+    url: https://codebender.cc/oembed
+    discovery: true
+    example_urls:
+    - https://codebender.cc/oembed?url=https://codebender.cc/project?id=1000001
