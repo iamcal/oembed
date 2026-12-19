@@ -1,0 +1,13 @@
+---
+- provider_name: Outset
+  provider_url: https://outset-vtt.gg
+  endpoints:
+  - schemes:
+    - https://outset-vtt.gg/compendium/srd-5.2/*
+    url: https://outset-vtt.gg/api/public/oembed
+    discovery: true
+    example_urls:
+    - https://outset-vtt.gg/api/public/oembed?url=https://outset-vtt.gg/compendium/srd-5.2/spells/fireball&format=json
+    - https://outset-vtt.gg/api/public/oembed?url=https://outset-vtt.gg/compendium/srd-5.2/monsters/owlbear&format=json
+    notes: Pages of the D&D System Reference Document 5.2.1. Only the 'rich' type, as JSON
+...
