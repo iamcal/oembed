@@ -11,4 +11,5 @@
     example_urls:
     - https://api.record.so/oembed?url=https%3A%2F%2Frecord.so%2Fr%2FDeqpqnFyiB
     - https://api.record.so/oembed?url=https%3A%2F%2Frecord.so%2Fr%2FDeqpqnFyiB&format=json
+    - https://api.record.so/oembed?url=https%3A%2F%2Frecord.so%2Fp%2FPWkn0c5xXP
 ...
