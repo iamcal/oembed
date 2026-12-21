@@ -1,0 +1,16 @@
+---
+- provider_name: Songcards
+  provider_url: https://songcards.io
+  endpoints:
+  - schemes:
+    - https://songcards.io/cards/*
+    - https://www.songcards.io/cards/*
+    url: https://api.songcards.io/ninja/oembed
+    formats:
+    - json
+    discovery: true
+    example_urls:
+    - https://api.songcards.io/ninja/oembed?url=https%3A%2F%2Fsongcards.io%2Fcards%2F5ff85b5f-53b0-4d49-8434-02a96cc2c440&format=json
+    notes:
+    - Rich embeds are fixed at 370x500 pixels; smaller maximum dimensions are not supported.
+...
