@@ -1,0 +1,15 @@
+---
+- provider_name: SoundByte
+  provider_url: https://soundbyte.ai/
+  endpoints:
+  - schemes:
+    - https://soundbyte.ai/share/*
+    - https://www.soundbyte.ai/share/*
+    - https://soundbyte.ai/v/*
+    url: https://soundbyte.ai/oembed
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://soundbyte.ai/oembed?url=https%3A%2F%2Fsoundbyte.ai%2Fshare%2Fa05bc0e38a13
+...
