@@ -4,10 +4,14 @@
   endpoints:
   - schemes:
     - https://grafly.com/embed*
+    - https://grafly.com/indicators/*
+    - https://grafly.com/places/*
     url: https://grafly.com/oembed
     docs_url: https://grafly.com/docs/developers/rest#oembed
     example_urls:
     - https://grafly.com/oembed?url=https%3A%2F%2Fgrafly.com%2Fembed%3Foutput%3Dchart%26indicator%3DaccessToElectricity%26entities%3DGRC%252CBGR%252CKOR%26viz%3Dcolumns%26from%3D2024%26to%3D2024&format=json
+    - https://grafly.com/oembed?url=https%3A%2F%2Fgrafly.com%2Findicators%2Fgdp-per-capita&format=json
+    - https://grafly.com/oembed?url=https%3A%2F%2Fgrafly.com%2Fplaces%2Fpoland&format=json
     discovery: true
     formats:
     - json
