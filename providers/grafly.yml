@@ -1,0 +1,14 @@
+---
+- provider_name: Grafly
+  provider_url: https://grafly.com
+  endpoints:
+  - schemes:
+    - https://grafly.com/embed*
+    url: https://grafly.com/oembed
+    docs_url: https://grafly.com/docs/developers/rest#oembed
+    example_urls:
+    - https://grafly.com/oembed?url=https%3A%2F%2Fgrafly.com%2Fembed%3Foutput%3Dchart%26indicator%3DaccessToElectricity%26entities%3DGRC%252CBGR%252CKOR%26viz%3Dcolumns%26from%3D2024%26to%3D2024&format=json
+    discovery: true
+    formats:
+    - json
+...
