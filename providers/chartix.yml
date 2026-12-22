@@ -1,0 +1,14 @@
+---
+- provider_name: Chartix
+  provider_url: https://chartix.com/
+  endpoints:
+  - schemes:
+    - https://chartix.com/s/*
+    url: https://api.chartix.com/api/v1/oembed
+    example_urls:
+    - https://api.chartix.com/api/v1/oembed?url=https%3A%2F%2Fchartix.com%2Fs%2FRpwlM3JQpvnSElnitfcFjw&format=json
+    discovery: true
+    formats:
+    - json
+    notes: Returns the 'rich' type, an iframe of an interactive read-only financial chart. Only JSON is supported.
+...
