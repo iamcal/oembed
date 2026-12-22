@@ -1,0 +1,14 @@
+---
+- provider_name: Matche
+  provider_url: https://www.matche.co.uk
+  endpoints:
+  - schemes:
+    - https://www.matche.co.uk/embed/films/*
+    - https://matche.co.uk/embed/films/*
+    url: https://www.matche.co.uk/oembed
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://www.matche.co.uk/oembed?url=https%3A%2F%2Fwww.matche.co.uk%2Fembed%2Ffilms%2Fcd1d7a8c-4d7b-4fce-97e6-157bd2b7f2b9&format=json
+...
