@@ -1,0 +1,14 @@
+---
+- provider_name: SportScore
+  provider_url: https://sportscore.com/
+  endpoints:
+  - schemes:
+    - https://sportscore.com/*/match/*
+    - https://sportscore.com/*/team/*
+    - https://sportscore.com/*/competition/*
+    url: https://sportscore.com/oembed/
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://sportscore.com/oembed/?format=json&url=https://sportscore.com/football/match/fukuoka-university-women-vs-yamanashi-gakuin-university-women/dn1m1gh9n4olmoe/
