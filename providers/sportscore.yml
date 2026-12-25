@@ -1,0 +1,14 @@
+---
+- provider_name: SportScore
+  provider_url: https://sportscore.com/
+  endpoints:
+  - schemes:
+    - https://sportscore.com/*/match/*
+    - https://sportscore.com/*/team/*
+    - https://sportscore.com/*/competition/*
+    url: https://sportscore.com/oembed/
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://sportscore.com/oembed/?format=json&url=https://sportscore.com/football/competition/england/english-premier-league/jednm9whz0ryox8/
