@@ -1,0 +1,14 @@
+---
+- provider_name: Noticias CapitalTorreon
+  provider_url: https://noticias.capitaltorreon.com/
+  endpoints:
+  - schemes:
+    - https://noticias.capitaltorreon.com/noticia/*
+    - https://noticias.capitaltorreon.com/papers/*
+    url: https://noticias.capitaltorreon.com/oembed
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://noticias.capitaltorreon.com/oembed?url=https%3A%2F%2Fnoticias.capitaltorreon.com%2Fpapers%2Fxmm-newton-resuelve-chorros-de-rayos-x-de-escala-parsec-en-el-ebf6e&format=json
+...
