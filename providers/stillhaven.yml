@@ -1,0 +1,16 @@
+---
+- provider_name: Stillhaven
+  provider_url: https://stillhaven.io/
+  endpoints:
+  - docs_url: https://stillhaven.io/docs/embed
+    schemes:
+    - https://play.stillhaven.io/s/*/*
+    - https://play.stillhaven.io/e/*/*
+    url: https://play.stillhaven.io/oembed
+    example_urls:
+    - https://play.stillhaven.io/oembed?url=https%3A%2F%2Fplay.stillhaven.io%2Fs%2Fstillhaven-videos%2Faeaefa8d799f8877
+    - https://play.stillhaven.io/oembed?url=https%3A%2F%2Fplay.stillhaven.io%2Fe%2Fstillhaven-videos%2Faeaefa8d799f8877&format=json
+    discovery: true
+    formats:
+    - json
+...
