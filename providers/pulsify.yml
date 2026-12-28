@@ -1,0 +1,15 @@
+---
+- provider_name: Pulsify
+  provider_url: https://pulsify.world
+  endpoints:
+  - schemes:
+    - https://pulsify.world/artists/*/tracks/*
+    - https://pulsify.world/tracks/*
+    url: https://pulsify.world/api/oembed
+    formats:
+    - json
+    discovery: true
+    example_urls:
+    - https://pulsify.world/api/oembed?url=https%3A%2F%2Fpulsify.world%2Fartists%2Faiden%2Ftracks%2Fwhere-d-that-smart-mouth-go&format=json
+    - https://pulsify.world/api/oembed?url=https%3A%2F%2Fpulsify.world%2Ftracks%2F972&format=json
+...
