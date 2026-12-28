@@ -1,0 +1,15 @@
+---
+- provider_name: The Maps Daily
+  provider_url: https://themapsdaily.com/
+  endpoints:
+  - schemes:
+    - https://themapsdaily.com/posts/*
+    url: https://themapsdaily.com/api/oembed
+    discovery: true
+    example_urls:
+    - https://themapsdaily.com/api/oembed?url=https%3A%2F%2Fthemapsdaily.com%2Fposts%2Fin-infant-mortality-rate
+    - https://themapsdaily.com/api/oembed?url=https%3A%2F%2Fthemapsdaily.com%2Fposts%2Fin-gross-state-domestic-product
+    - https://themapsdaily.com/api/oembed?url=https%3A%2F%2Fthemapsdaily.com%2Fposts%2Fin-rice-production
+    - https://themapsdaily.com/api/oembed?url=https%3A%2F%2Fthemapsdaily.com%2Fposts%2Fin-peak-power-demand
+    - https://themapsdaily.com/api/oembed?url=https%3A%2F%2Fthemapsdaily.com%2Fposts%2Fin-solid-cooking-fuel
+    notes: JSON only (format=json); XML returns 501
