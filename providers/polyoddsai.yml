@@ -1,0 +1,10 @@
+---
+- provider_name: PolyOdds AI
+  provider_url: https://www.polyoddsai.com
+  endpoints:
+    - schemes:
+        - https://www.polyoddsai.com/market/*
+      url: https://www.polyoddsai.com/api/oembed
+      discovery: true
+      example_urls:
+        - https://www.polyoddsai.com/api/oembed?url=https%3A%2F%2Fwww.polyoddsai.com%2Fmarket%2F3215013&format=json
