@@ -1,0 +1,17 @@
+---
+- provider_name: InstaBids
+  provider_url: https://instabids.ai
+  endpoints:
+  - schemes:
+    - https://instabids.ai/us/calculators/*
+    - https://instabids.ai/us/embed/calculators/*
+    - https://instabids.ai/us/scope-checklists/*
+    url: https://instabids.ai/us/oembed
+    discovery: true
+    formats:
+    - json
+    docs_url: https://instabids.ai/us/calculators
+    example_urls:
+    - https://instabids.ai/us/oembed?url=https%3A%2F%2Finstabids.ai%2Fus%2Fcalculators%2Fpaint&format=json
+    - https://instabids.ai/us/oembed?url=https%3A%2F%2Finstabids.ai%2Fus%2Fscope-checklists%2Fcontractor-bid-sheet-builder&format=json
+...
