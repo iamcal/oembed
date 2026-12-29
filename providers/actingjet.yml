@@ -1,0 +1,16 @@
+---
+- provider_name: ActingJet
+  provider_url: https://www.actingjet.com/
+  endpoints:
+  - schemes:
+    - https://app.actingjet.com/videos/detail/*
+    - https://app.actingjet.com/cs/videos/detail/*
+    - https://app.actingjet.com/videos/embed/*
+    - https://app.actingjet.com/cs/videos/embed/*
+    url: https://app.actingjet.com/api/oembed
+    formats:
+    - json
+    example_urls:
+    - https://app.actingjet.com/api/oembed?url=https%3A%2F%2Fapp.actingjet.com%2Fvideos%2Fdetail%2F296-zdenek-zadrazil-investigating-detective&format=json
+    discovery: true
+...
