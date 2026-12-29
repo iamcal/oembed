@@ -1,0 +1,14 @@
+---
+- provider_name: AI Layoffs
+  provider_url: https://ailayoffs.org/
+  endpoints:
+  - schemes:
+    - https://ailayoffs.org/embed/layoff-lists/*
+    - https://ailayoffs.org/layoff-lists/*
+    url: https://ailayoffs.org/api/oembed
+    docs_url: https://ailayoffs.org/data/feeds-and-embeds
+    example_urls:
+    - https://ailayoffs.org/api/oembed?url=https%3A%2F%2Failayoffs.org%2Fembed%2Flayoff-lists%2Fcalifornia
+    - https://ailayoffs.org/api/oembed?url=https%3A%2F%2Failayoffs.org%2Fembed%2Flayoff-lists%2Fus
+    discovery: true
+...
