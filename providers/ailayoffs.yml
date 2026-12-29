@@ -5,10 +5,13 @@
   - schemes:
     - https://ailayoffs.org/embed/layoff-lists/*
     - https://ailayoffs.org/layoff-lists/*
+    - https://ailayoffs.org/embed/local-layoffs/*
+    - https://ailayoffs.org/local-layoffs/*
     url: https://ailayoffs.org/api/oembed
     docs_url: https://ailayoffs.org/data/feeds-and-embeds
     example_urls:
     - https://ailayoffs.org/api/oembed?url=https%3A%2F%2Failayoffs.org%2Fembed%2Flayoff-lists%2Fcalifornia
     - https://ailayoffs.org/api/oembed?url=https%3A%2F%2Failayoffs.org%2Fembed%2Flayoff-lists%2Fus
+    - https://ailayoffs.org/api/oembed?url=https%3A%2F%2Failayoffs.org%2Fembed%2Flocal-layoffs%2Fking-county-wa
     discovery: true
 ...
