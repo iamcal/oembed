@@ -495,6 +495,7 @@ Link: &lt;http://flickr.com/services/oembed?url=http%3A%2F%2Fflickr.com%2Fphotos
 	<li>AWS: Serverless oEmbed provider (<a href="https://github.com/aws-samples/sample-serverless-oembed">https://github.com/aws-samples/sample-serverless-oembed</a>)</li>
 	<li>Node.js: oembed-spec (<a href="https://github.com/microlinkhq/oembed-spec">https://github.com/microlinkhq/oembed-spec</a>)</li>
 	<li>Go: embisto (<a href="https://github.com/pantafive/embisto">https://github.com/pantafive/embisto</a>)</li>
+	<li>Common Lisp: cl-oembed (<a href="https://nodecode.ai/docs/cl-oembed">https://nodecode.ai/docs/cl-oembed</a>)</li>
 </ul>
 
 
