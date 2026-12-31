@@ -1,0 +1,13 @@
+---
+- provider_name: Play Face to Face
+  provider_url: https://www.playfacetoface.com
+  endpoints:
+  - schemes:
+    - https://www.playfacetoface.com/*
+    url: https://www.playfacetoface.com/oembed
+    example_urls:
+    - https://www.playfacetoface.com/oembed?format=json&url=https%3A%2F%2Fwww.playfacetoface.com%2Fchess
+    formats:
+      - json
+    discovery: true
+...
