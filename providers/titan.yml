@@ -1,0 +1,16 @@
+---
+- provider_name: Titan
+  provider_url: https://www.titangymapp.com/
+  endpoints:
+  - schemes:
+    - https://www.titangymapp.com/u/*
+    - https://www.titangymapp.com/w/*
+    url: https://www.titangymapp.com/oembed
+    discovery: true
+    formats:
+    - json
+    docs_url: https://www.titangymapp.com/docs/embeds
+    example_urls:
+    - https://www.titangymapp.com/oembed?url=https%3A%2F%2Fwww.titangymapp.com%2Fu%2Fgeorge
+    - https://www.titangymapp.com/oembed?url=https%3A%2F%2Fwww.titangymapp.com%2Fw%2F38685dd0-e2c7-41ca-b42b-677a75afea68
+...
