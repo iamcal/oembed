@@ -1,0 +1,15 @@
+---
+- provider_name: Blablagues
+  provider_url: https://www.blablagues.net
+  endpoints:
+  - schemes:
+    - https://api.blablagues.net/widget
+    - https://api.blablagues.net/widget?*
+    url: https://api.blablagues.net/oembed
+    formats:
+    - json
+    discovery: true
+    example_urls:
+    - https://api.blablagues.net/oembed?url=https%3A%2F%2Fapi.blablagues.net%2Fwidget&format=json
+    - https://api.blablagues.net/oembed?url=https%3A%2F%2Fapi.blablagues.net%2Fwidget%3Frub%3Dblagues&format=json
+...
