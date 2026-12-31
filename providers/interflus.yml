@@ -1,0 +1,15 @@
+---
+- provider_name: Interflus
+  provider_url: https://interflus.com
+  endpoints:
+  - schemes:
+    - https://interflus.com/post/*
+    - https://interflus.com/embed/*
+    url: https://interflus.com/api/oembed
+    discovery: true
+    example_urls:
+    - https://interflus.com/api/oembed?url=https://interflus.com/post/cmx70udl400mfn401xiwfhf3w&format=json
+    formats:
+    - json
+    notes: Only interactive pages can be embedded; the endpoint returns the 'rich' type.
+...
