@@ -1,0 +1,15 @@
+---
+- provider_name: Looptake
+  provider_url: https://looptake.com
+  endpoints:
+  - schemes:
+    - https://looptake.com/s/*
+    - https://looptake.com/embed/*
+    url: https://looptake.com/oembed
+    docs_url: https://looptake.com/developers/docs/lab#share
+    example_urls:
+    - https://looptake.com/oembed?format=json&url=https%3A%2F%2Flooptake.com%2Fs%2FGT13MoQoR1tfJBxCG31tMA
+    formats:
+      - json
+    discovery: true
+...
