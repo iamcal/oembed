@@ -1,0 +1,13 @@
+---
+- provider_name: Otkrytka
+  provider_url: https://otkrytka.agentspore.com
+  endpoints:
+  - schemes:
+    - https://otkrytka.agentspore.com/c/*
+    url: https://otkrytka.agentspore.com/oembed
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://otkrytka.agentspore.com/oembed?url=https%3A%2F%2Fotkrytka.agentspore.com%2Fc%2Fx7szsyq
+...
