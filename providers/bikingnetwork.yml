@@ -1,0 +1,17 @@
+---
+- provider_name: Biking Network
+  provider_url: https://biking.network
+  endpoints:
+  - schemes:
+    - https://biking.network/bikes/*
+    - https://biking.network/parts/*
+    - https://biking.network/route/*
+    url: https://biking.network/api/v1/oembed
+    discovery: true
+    formats:
+    - json
+    example_urls:
+    - https://biking.network/api/v1/oembed?url=https%3A%2F%2Fbiking.network%2Fbikes%2Fargon-18-anti-matter-force-xplr-axs%2F&format=json
+    - https://biking.network/api/v1/oembed?url=https%3A%2F%2Fbiking.network%2Fparts%2Fshimano-rd-r8150%2F&format=json
+    notes: Interactive 3D models of bikes and parts, and bike routes on a map. The endpoint returns the 'rich' type.
+...
